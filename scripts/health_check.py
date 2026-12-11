@@ -6,6 +6,7 @@ from pathlib import Path
 from netmiko import ConnectHandler
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+(BASE_DIR / "reports").mkdir(mode=0o700, parents=True, exist_ok=True)
 
 with open(BASE_DIR / "inventory/devices.json") as file:
     devices = json.load(file)
