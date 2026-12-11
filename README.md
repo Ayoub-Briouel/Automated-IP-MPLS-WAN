@@ -140,8 +140,52 @@ automatic routing reconvergence through the backup path.
     source .venv/bin/activate
     pip install -r requirements.txt
 
-Adapt the device inventory, configure SSH authentication and establish
-trusted SSH host keys before executing the automation scripts.
+### Isolated laboratory and SSH prerequisites
+
+The loopback addresses 1.1.1.1 through 5.5.5.5 are publicly assigned
+IPv4 addresses reused only inside this isolated emulation. Do not
+advertise them externally or run the scripts against these addresses
+without verifying that they resolve to your own lab routers. Prefer
+RFC 1918 addresses for a new lab; update the inventory, routing
+configuration and hardcoded health-check expectations together.
+
+The files in configurations/ are sanitized configuration references,
+not complete startup configurations. On each managed router, use
+the console to configure a unique local secret and SSH keys before
+enabling remote access. Example IOS prerequisites (replace the
+secret placeholder locally; never commit the actual value):
+
+    ip domain-name lab.example
+    username netadmin privilege 15 secret <YOUR_UNIQUE_LAB_SECRET>
+    aaa new-model
+    aaa authentication login NOC-LOGIN local
+    aaa authorization exec NOC-EXEC local
+    crypto key generate rsa modulus 2048
+    ip ssh version 2
+
+Apply the corresponding NOC-ACCESS ACL and VTY configuration from
+the reference files. Verify that the automation host is reachable
+through the lab management network and that its source address is
+allowed. Configure active interfaces, host routes, TAP connectivity,
+NTP and Syslog as required by the architecture. Establish trusted
+SSH host keys on the automation host using independently verified
+fingerprints. Legacy IOS SSH algorithms may require lab-specific
+compatibility configuration; do not weaken global SSH settings.
+The scripts currently use one interactively supplied password for
+all managed devices, so adapt authentication to your lab policy.
+
+Run commands from the repository root. Generated reports and
+backups are private local artifacts, not tracked source files.
+The HTML files under dashboard/ are historical demonstration
+snapshots. To regenerate a dashboard offline from a published
+sample on Linux:
+
+    mkdir -p reports
+    cp validation/failover_recovered.json reports/health_latest.json
+    python scripts/generate_report.py
+
+The regenerated dashboard will not include private deployment
+reports or backup counts from the original lab.
 
 ### Operational Workflow
 
@@ -152,7 +196,12 @@ trusted SSH host keys before executing the automation scripts.
     python scripts/generate_report.py
 
 Configuration deployment should be reviewed in dry-run mode before
-applying changes to any device.
+applying changes to any device. The deployment script checks running
+and startup interface descriptions; if running descriptions are
+already correct but startup descriptions differ, it halts without
+saving unrelated running configuration changes. Review the drift
+manually from the console before retrying. A failed health check
+returns a nonzero exit code but still writes the health report.
 
 ## Technical Documentation
 
