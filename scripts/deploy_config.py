@@ -9,6 +9,7 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from netmiko import ConnectHandler
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+(BASE_DIR / "reports").mkdir(mode=0o700, parents=True, exist_ok=True)
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--apply", action="store_true")
