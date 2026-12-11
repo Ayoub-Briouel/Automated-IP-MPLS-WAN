@@ -286,14 +286,33 @@ for device in devices:
                           "Parsing failed")
 
     except Exception as error:
-        add_check(
-            checks, "Execution", False,
-            str(error)
-        )
+        result["execution_error"] = str(error)
+        if not any(check["check"] == "SSH" for check in checks):
+            add_check(checks, "SSH", False, str(error))
+        else:
+            print(f"  [ERROR] Execution: {error}")
+
+    # Keep the expected denominator stable even when a device is unreachable
+    # or a command interrupts the remaining checks.
+    expected = ["SSH", "Interfaces"]
+    if name in EXPECTED_OSPF:
+        expected += ["OSPF", "LDP"]
+    if role == "provider_edge":
+        expected += ["BGP", "VRF", "Customer route"]
+    expected += ["NTP", "Syslog configuration", "CPU", "Memory"]
+
+    completed = {check["check"] for check in checks}
+    for check_name in expected:
+        if check_name not in completed:
+            add_check(checks, check_name, None,
+                      "Not evaluated due to execution failure")
+
+    order = {check_name: index for index, check_name in enumerate(expected)}
+    checks.sort(key=lambda check: order[check["check"]])
 
     statuses = {check["status"] for check in checks}
 
-    if "FAIL" in statuses:
+    if "FAIL" in statuses or "execution_error" in result:
         result["status"] = "UNHEALTHY"
     elif "UNKNOWN" in statuses:
         result["status"] = "UNKNOWN"
