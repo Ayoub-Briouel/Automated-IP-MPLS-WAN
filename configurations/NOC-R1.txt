@@ -1,0 +1,64 @@
+hostname NOC-R1
+aaa new-model
+aaa authentication login NOC-LOGIN local
+ip cef
+ip ssh time-out 60
+ip ssh version 2
+interface Loopback0
+ description ROUTER-ID AND MANAGEMENT
+ ip address 5.5.5.5 255.255.255.255
+interface FastEthernet0/0
+ description MANAGEMENT UPLINK - P2
+ ip address 10.0.45.2 255.255.255.252
+ duplex full
+interface FastEthernet1/0
+ description NOC MANAGEMENT LAN
+ ip address 10.100.0.254 255.255.255.0
+ speed auto
+ duplex auto
+interface FastEthernet1/1
+ description MANAGEMENT UPLINK - P1
+ ip address 10.0.25.2 255.255.255.252
+ speed auto
+ duplex auto
+interface FastEthernet2/0
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+interface FastEthernet2/1
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+interface FastEthernet3/0
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+interface FastEthernet3/1
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+ip route 1.1.1.1 255.255.255.255 10.0.25.1
+ip route 1.1.1.1 255.255.255.255 10.0.45.1 200
+ip route 2.2.2.2 255.255.255.255 10.0.25.1
+ip route 2.2.2.2 255.255.255.255 10.0.45.1 200
+ip route 3.3.3.3 255.255.255.255 10.0.25.1
+ip route 3.3.3.3 255.255.255.255 10.0.45.1 200
+ip route 4.4.4.4 255.255.255.255 10.0.45.1
+ip route 4.4.4.4 255.255.255.255 10.0.25.1 200
+ip access-list standard NOC-ACCESS
+ permit 10.100.0.10
+ permit 10.100.0.1
+ deny   any log
+logging source-interface Loopback0
+logging host 10.100.0.1
+line vty 0 4
+ access-class NOC-ACCESS in
+ authorization exec NOC-EXEC
+ login authentication NOC-LOGIN
+ transport input ssh
+ntp source Loopback0
+ntp server 10.100.0.1 prefer

@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP/MPLS Network Operations Center</title>
+
+<style>
+:root {
+    --bg: #0b1220;
+    --panel: #131e30;
+    --border: #26364d;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --green: #34d399;
+    --red: #f87171;
+    --blue: #38bdf8;
+    --amber: #fbbf24;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 32px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+}
+
+h1 { font-size: 28px; margin-bottom: 8px; }
+h2 { font-size: 19px; margin-top: 0; }
+.subtitle { color: var(--muted); font-size: 14px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin: 28px 0;
+}
+
+.card, .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.panel {
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.label {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.value {
+    font-size: 34px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.pass, .healthy { color: var(--green); }
+.fail, .unhealthy { color: var(--red); }
+.unknown { color: var(--amber); }
+.na { color: var(--muted); }
+.blue { color: var(--blue); }
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.badge {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: #ffffff09;
+    white-space: nowrap;
+}
+
+.bar {
+    background: #26364d;
+    height: 9px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 8px 0;
+}
+
+.fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 8px;
+}
+
+.fill.green { background: var(--green); }
+.fill.red { background: var(--red); }
+
+.resource {
+    display: grid;
+    grid-template-columns: 100px 1fr 1fr;
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+svg {
+    width: 100%;
+    min-width: 650px;
+    max-height: 420px;
+}
+
+.link {
+    stroke: #64748b;
+    stroke-width: 2;
+}
+
+.node {
+    fill: #17283d;
+    stroke-width: 3;
+}
+
+svg text {
+    fill: var(--text);
+    font-size: 13px;
+    text-anchor: middle;
+}
+
+small { color: var(--muted); }
+footer { color: var(--muted); font-size: 12px; padding: 15px 0; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>IP/MPLS Network Operations Center</h1>
+
+<div class="subtitle">
+    Cisco Service Provider Infrastructure |
+    AWS EC2 | Python Network Automation
+</div>
+
+<p class="subtitle">Snapshot: 11 Dec 2026 - 16:39:45 UTC</p>
+
+<div class="grid">
+
+    <div class="card">
+        <div class="label">Managed devices</div>
+        <div class="value blue">5</div>
+    </div>
+
+    <div class="card">
+        <div class="label">Healthy devices</div>
+        <div class="value pass">
+            5/5
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="label">Health-check pass rate</div>
+        <div class="value pass">
+            100.0%
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="label">Passed checks</div>
+        <div class="value blue">44/44</div>
+    </div>
+
+    <div class="card">
+        <div class="label">Backup files</div>
+        <div class="value blue">25</div>
+    </div>
+
+</div>
+
+<div class="panel">
+
+<h2>Service Provider Network Topology</h2>
+
+<svg viewBox="0 0 900 400">
+
+    <g class="link">
+        <line x1="80" y1="140" x2="240" y2="140"/>
+        <line x1="240" y1="140" x2="450" y2="45"/>
+        <line x1="450" y1="45" x2="660" y2="140"/>
+        <line x1="240" y1="140" x2="450" y2="235"/>
+        <line x1="450" y1="235" x2="660" y2="140"/>
+        <line x1="660" y1="140" x2="820" y2="140"/>
+
+        <path d="M450 45 H570 V350 H450"
+              fill="none" stroke-dasharray="6 5"/>
+
+        <line x1="450" y1="235" x2="450" y2="350"
+              stroke-dasharray="6 5"/>
+    </g>
+
+    <line x1="275" y1="140" x2="625" y2="140"
+          stroke="#38bdf8" stroke-dasharray="8 6"/>
+
+    <text x="450" y="130">MP-BGP VPNv4</text>
+
+    <circle class="node" cx="80" cy="140" r="30" stroke="#64748b"/>
+    <text x="80" y="145">CE1</text>
+
+    <circle class="node" cx="820" cy="140" r="30" stroke="#64748b"/>
+    <text x="820" y="145">CE2</text>
+
+    
+
+    <circle class="node" cx="240" cy="140"
+            r="30"
+            stroke="#34d399"/>
+
+    <text x="240" y="144">PE1</text>
+
+    
+
+    <circle class="node" cx="450" cy="45"
+            r="30"
+            stroke="#34d399"/>
+
+    <text x="450" y="49">P1</text>
+
+    
+
+    <circle class="node" cx="660" cy="140"
+            r="30"
+            stroke="#34d399"/>
+
+    <text x="660" y="144">PE2</text>
+
+    
+
+    <circle class="node" cx="450" cy="235"
+            r="30"
+            stroke="#34d399"/>
+
+    <text x="450" y="239">P2</text>
+
+    
+
+    <circle class="node" cx="450" cy="350"
+            r="35"
+            stroke="#34d399"/>
+
+    <text x="450" y="354">NOC-R1</text>
+
+    
+
+    <text x="80" y="190">HQ</text>
+    <text x="820" y="190">Branch</text>
+
+</svg>
+
+<small>
+    Green: healthy | Red: unhealthy | Amber: unknown |
+    Gray: outside automation scope.
+    Links represent configured topology, not live link telemetry.
+</small>
+
+</div>
+
+<div class="panel">
+
+<h2>Network Health Matrix</h2>
+
+<table>
+<thead>
+<tr>
+    <th>Device</th>
+    <th>Management IP</th>
+
+    
+    <th>SSH</th>
+    
+    <th>Interfaces</th>
+    
+    <th>OSPF</th>
+    
+    <th>LDP</th>
+    
+    <th>BGP</th>
+    
+    <th>VRF</th>
+    
+    <th>Customer route</th>
+    
+    <th>NTP</th>
+    
+    <th>Syslog configuration</th>
+    
+    <th>CPU</th>
+    
+    <th>Memory</th>
+    
+
+    <th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+    <td><strong>PE1</strong></td>
+    <td>1.1.1.1</td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Connected">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="4/4 required interfaces up">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="2 FULL neighbors: [&#39;2.2.2.2&#39;, &#39;4.4.4.4&#39;]">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="2 operational peers: [&#39;2.2.2.2&#39;, &#39;4.4.4.4&#39;]">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="2 established sessions: [&#39;172.16.1.1&#39;, &#39;3.3.3.3&#39;]">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Expected VRF: CUSTOMER-A">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Expected BGP prefix: 192.168.20.0/24">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Clock is synchronized, stratum 3, reference is 10.100.0.1     ">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Correct server: True, correct source: True">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="3% (5-minute average)">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="14.72% processor pool used">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+    <td>
+        <strong class="healthy">
+            HEALTHY
+        </strong>
+    </td>
+</tr>
+
+<tr>
+    <td><strong>P1</strong></td>
+    <td>2.2.2.2</td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Connected">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="4/4 required interfaces up">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="2 FULL neighbors: [&#39;1.1.1.1&#39;, &#39;3.3.3.3&#39;]">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="2 operational peers: [&#39;1.1.1.1&#39;, &#39;3.3.3.3&#39;]">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="na">—</span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="na">—</span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="na">—</span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Clock is synchronized, stratum 3, reference is 10.100.0.1     ">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Correct server: True, correct source: True">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="2% (5-minute average)">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="14.30% processor pool used">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+    <td>
+        <strong class="healthy">
+            HEALTHY
+        </strong>
+    </td>
+</tr>
+
+<tr>
+    <td><strong>PE2</strong></td>
+    <td>3.3.3.3</td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Connected">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="4/4 required interfaces up">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="2 FULL neighbors: [&#39;2.2.2.2&#39;, &#39;4.4.4.4&#39;]">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="2 operational peers: [&#39;2.2.2.2&#39;, &#39;4.4.4.4&#39;]">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="2 established sessions: [&#39;1.1.1.1&#39;, &#39;172.16.2.1&#39;]">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Expected VRF: CUSTOMER-A">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Expected BGP prefix: 192.168.10.0/24">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Clock is synchronized, stratum 3, reference is 10.100.0.1     ">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Correct server: True, correct source: True">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="3% (5-minute average)">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="14.71% processor pool used">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+    <td>
+        <strong class="healthy">
+            HEALTHY
+        </strong>
+    </td>
+</tr>
+
+<tr>
+    <td><strong>P2</strong></td>
+    <td>4.4.4.4</td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Connected">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="4/4 required interfaces up">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="2 FULL neighbors: [&#39;1.1.1.1&#39;, &#39;3.3.3.3&#39;]">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="2 operational peers: [&#39;1.1.1.1&#39;, &#39;3.3.3.3&#39;]">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="na">—</span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="na">—</span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="na">—</span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Clock is synchronized, stratum 3, reference is 10.100.0.1     ">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Correct server: True, correct source: True">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="3% (5-minute average)">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="14.29% processor pool used">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+    <td>
+        <strong class="healthy">
+            HEALTHY
+        </strong>
+    </td>
+</tr>
+
+<tr>
+    <td><strong>NOC-R1</strong></td>
+    <td>5.5.5.5</td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Connected">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="4/4 required interfaces up">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="na">—</span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="na">—</span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="na">—</span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="na">—</span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="na">—</span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Clock is synchronized, stratum 3, reference is 10.100.0.1     ">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="Correct server: True, correct source: True">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="2% (5-minute average)">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+        
+
+        <td>
+        
+            <span class="badge pass"
+                  title="13.34% processor pool used">
+                PASS
+            </span>
+        
+        </td>
+
+    
+
+    <td>
+        <strong class="healthy">
+            HEALTHY
+        </strong>
+    </td>
+</tr>
+
+</tbody>
+</table>
+
+</div>
+
+<div class="panel">
+
+<h2>CPU and Memory Utilization</h2>
+
+
+
+<div class="resource">
+
+    <strong>PE1</strong>
+
+    <div>
+        CPU:
+        3.0%
+
+        
+        <div class="bar">
+            <div class="fill green"
+                 style="width:3.0%"></div>
+        </div>
+        
+    </div>
+
+    <div>
+        Memory:
+        14.72%
+
+        
+        <div class="bar">
+            <div class="fill green"
+                 style="width:14.72%"></div>
+        </div>
+        
+    </div>
+
+</div>
+
+
+
+<div class="resource">
+
+    <strong>P1</strong>
+
+    <div>
+        CPU:
+        2.0%
+
+        
+        <div class="bar">
+            <div class="fill green"
+                 style="width:2.0%"></div>
+        </div>
+        
+    </div>
+
+    <div>
+        Memory:
+        14.3%
+
+        
+        <div class="bar">
+            <div class="fill green"
+                 style="width:14.3%"></div>
+        </div>
+        
+    </div>
+
+</div>
+
+
+
+<div class="resource">
+
+    <strong>PE2</strong>
+
+    <div>
+        CPU:
+        3.0%
+
+        
+        <div class="bar">
+            <div class="fill green"
+                 style="width:3.0%"></div>
+        </div>
+        
+    </div>
+
+    <div>
+        Memory:
+        14.71%
+
+        
+        <div class="bar">
+            <div class="fill green"
+                 style="width:14.71%"></div>
+        </div>
+        
+    </div>
+
+</div>
+
+
+
+<div class="resource">
+
+    <strong>P2</strong>
+
+    <div>
+        CPU:
+        3.0%
+
+        
+        <div class="bar">
+            <div class="fill green"
+                 style="width:3.0%"></div>
+        </div>
+        
+    </div>
+
+    <div>
+        Memory:
+        14.29%
+
+        
+        <div class="bar">
+            <div class="fill green"
+                 style="width:14.29%"></div>
+        </div>
+        
+    </div>
+
+</div>
+
+
+
+<div class="resource">
+
+    <strong>NOC-R1</strong>
+
+    <div>
+        CPU:
+        2.0%
+
+        
+        <div class="bar">
+            <div class="fill green"
+                 style="width:2.0%"></div>
+        </div>
+        
+    </div>
+
+    <div>
+        Memory:
+        13.34%
+
+        
+        <div class="bar">
+            <div class="fill green"
+                 style="width:13.34%"></div>
+        </div>
+        
+    </div>
+
+</div>
+
+
+
+<small>Lab alert threshold: 80%.</small>
+
+</div>
+
+<div class="panel">
+
+<h2>Incident Analysis — NTP Synchronization</h2>
+
+
+
+<p>Before remediation — 2/5 healthy devices</p>
+
+<div class="bar">
+    <div class="fill red"
+         style="width:40.0%"></div>
+</div>
+
+<p><strong>40.0%</strong></p>
+<small>11 Dec 2026 - 16:08:59 UTC</small>
+
+
+
+<p>After remediation — 5/5 healthy devices</p>
+
+<div class="bar">
+    <div class="fill green"
+         style="width:100.0%"></div>
+</div>
+
+<p><strong>100.0%</strong></p>
+<small>11 Dec 2026 - 16:18:54 UTC</small>
+
+
+
+<p class="subtitle">
+    Automated fault detection, manual remediation and automated verification.
+</p>
+
+</div>
+
+<div class="panel">
+
+<h2>Configuration Deployment History</h2>
+
+<p class="subtitle">
+    Incident note: The initial PE1 deployment reported a
+    Netmiko prompt timeout. Manual verification confirmed
+    that all four descriptions were applied and saved.
+    The deployment engine was subsequently corrected,
+    and the final dry run confirmed zero remaining changes.
+</p>
+
+<table>
+<thead>
+<tr>
+    <th>Timestamp</th>
+    <th>Device</th>
+    <th>Planned changes</th>
+    <th>Result</th>
+</tr>
+</thead>
+<tbody>
+
+
+    
+    <tr>
+        <td>11 Dec 2026 - 16:32:51 UTC</td>
+        <td>PE1</td>
+        <td>0</td>
+        <td class="na">
+            SKIPPED
+        </td>
+    </tr>
+    
+    <tr>
+        <td>11 Dec 2026 - 16:32:51 UTC</td>
+        <td>P1</td>
+        <td>4</td>
+        <td class="pass">
+            SUCCESS
+        </td>
+    </tr>
+    
+    <tr>
+        <td>11 Dec 2026 - 16:32:51 UTC</td>
+        <td>PE2</td>
+        <td>4</td>
+        <td class="pass">
+            SUCCESS
+        </td>
+    </tr>
+    
+    <tr>
+        <td>11 Dec 2026 - 16:32:51 UTC</td>
+        <td>P2</td>
+        <td>4</td>
+        <td class="pass">
+            SUCCESS
+        </td>
+    </tr>
+    
+    <tr>
+        <td>11 Dec 2026 - 16:32:51 UTC</td>
+        <td>NOC-R1</td>
+        <td>4</td>
+        <td class="pass">
+            SUCCESS
+        </td>
+    </tr>
+    
+
+    
+    <tr>
+        <td>11 Dec 2026 - 16:26:25 UTC</td>
+        <td>PE1</td>
+        <td>4</td>
+        <td class="fail">
+            FAILED
+        </td>
+    </tr>
+    
+
+
+</tbody>
+</table>
+
+</div>
+
+<footer>
+    IP/MPLS Enterprise WAN Automation |
+    Ayoub Briouel |
+    Python · Netmiko · TextFSM · Jinja2 · Cisco IOS · GNS3
+    <br><br>
+    Laboratory monitoring snapshot. Not continuous real-time telemetry.
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+hostname PE1
+aaa new-model
+aaa authentication login NOC-LOGIN local
+ip vrf CUSTOMER-A
+ rd 65000:101
+ route-target export 65000:100
+ route-target import 65000:100
+ip cef
+ip ssh time-out 60
+ip ssh version 2
+interface Loopback0
+ description ROUTER-ID AND MANAGEMENT
+ ip address 1.1.1.1 255.255.255.255
+interface FastEthernet0/0
+ description CUSTOMER-A - CE1
+ ip vrf forwarding CUSTOMER-A
+ ip address 172.16.1.2 255.255.255.252
+ duplex full
+interface FastEthernet1/0
+ description MPLS CORE - P1 - PRIMARY
+ ip address 10.0.12.1 255.255.255.252
+ ip ospf cost 10
+ speed auto
+ duplex auto
+ mpls ip
+interface FastEthernet1/1
+ description MPLS CORE - P2 - BACKUP
+ ip address 10.0.14.1 255.255.255.252
+ ip ospf cost 100
+ speed auto
+ duplex auto
+ mpls ip
+interface FastEthernet2/0
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+interface FastEthernet2/1
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+interface FastEthernet3/0
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+interface FastEthernet3/1
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+router ospf 1
+ router-id 1.1.1.1
+ passive-interface default
+ no passive-interface FastEthernet1/0
+ no passive-interface FastEthernet1/1
+ network 1.1.1.1 0.0.0.0 area 0
+ network 10.0.12.0 0.0.0.3 area 0
+ network 10.0.14.0 0.0.0.3 area 0
+router bgp 65000
+ bgp router-id 1.1.1.1
+ bgp log-neighbor-changes
+ no bgp default ipv4-unicast
+ neighbor 3.3.3.3 remote-as 65000
+ neighbor 3.3.3.3 update-source Loopback0
+ !
+ address-family ipv4
+ exit-address-family
+ !
+ address-family vpnv4
+  neighbor 3.3.3.3 activate
+  neighbor 3.3.3.3 send-community extended
+ exit-address-family
+ !
+ address-family ipv4 vrf CUSTOMER-A
+  neighbor 172.16.1.1 remote-as 65001
+  neighbor 172.16.1.1 activate
+ exit-address-family
+ip access-list standard NOC-ACCESS
+ permit 10.100.0.10
+ permit 10.100.0.1
+ deny   any log
+logging source-interface Loopback0
+logging host 10.100.0.1
+mpls ldp router-id Loopback0 force
+line vty 0 4
+ access-class NOC-ACCESS in
+ authorization exec NOC-EXEC
+ login authentication NOC-LOGIN
+ transport input ssh
+ntp source Loopback0
+ntp server 10.100.0.1 prefer

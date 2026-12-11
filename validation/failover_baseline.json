@@ -1,0 +1,266 @@
+{
+    "generated_at": "2026-12-11T18:04:44.605008+00:00",
+    "total_devices": 5,
+    "devices": [
+        {
+            "name": "PE1",
+            "host": "1.1.1.1",
+            "role": "provider_edge",
+            "checks": [
+                {
+                    "check": "SSH",
+                    "status": "PASS",
+                    "details": "Connected"
+                },
+                {
+                    "check": "Interfaces",
+                    "status": "PASS",
+                    "details": "4/4 required interfaces up"
+                },
+                {
+                    "check": "OSPF",
+                    "status": "PASS",
+                    "details": "2 FULL neighbors: ['2.2.2.2', '4.4.4.4']"
+                },
+                {
+                    "check": "LDP",
+                    "status": "PASS",
+                    "details": "2 operational peers: ['2.2.2.2', '4.4.4.4']"
+                },
+                {
+                    "check": "BGP",
+                    "status": "PASS",
+                    "details": "2 established sessions: ['172.16.1.1', '3.3.3.3']"
+                },
+                {
+                    "check": "VRF",
+                    "status": "PASS",
+                    "details": "Expected VRF: CUSTOMER-A"
+                },
+                {
+                    "check": "Customer route",
+                    "status": "PASS",
+                    "details": "Expected BGP prefix: 192.168.20.0/24"
+                },
+                {
+                    "check": "NTP",
+                    "status": "PASS",
+                    "details": "Clock is synchronized, stratum 3, reference is 10.100.0.1     "
+                },
+                {
+                    "check": "Syslog configuration",
+                    "status": "PASS",
+                    "details": "Correct server: True, correct source: True"
+                },
+                {
+                    "check": "CPU",
+                    "status": "PASS",
+                    "details": "2% (5-minute average)"
+                },
+                {
+                    "check": "Memory",
+                    "status": "PASS",
+                    "details": "14.73% processor pool used"
+                }
+            ],
+            "status": "HEALTHY"
+        },
+        {
+            "name": "P1",
+            "host": "2.2.2.2",
+            "role": "provider_core",
+            "checks": [
+                {
+                    "check": "SSH",
+                    "status": "PASS",
+                    "details": "Connected"
+                },
+                {
+                    "check": "Interfaces",
+                    "status": "PASS",
+                    "details": "4/4 required interfaces up"
+                },
+                {
+                    "check": "OSPF",
+                    "status": "PASS",
+                    "details": "2 FULL neighbors: ['1.1.1.1', '3.3.3.3']"
+                },
+                {
+                    "check": "LDP",
+                    "status": "PASS",
+                    "details": "2 operational peers: ['1.1.1.1', '3.3.3.3']"
+                },
+                {
+                    "check": "NTP",
+                    "status": "PASS",
+                    "details": "Clock is synchronized, stratum 3, reference is 10.100.0.1     "
+                },
+                {
+                    "check": "Syslog configuration",
+                    "status": "PASS",
+                    "details": "Correct server: True, correct source: True"
+                },
+                {
+                    "check": "CPU",
+                    "status": "PASS",
+                    "details": "2% (5-minute average)"
+                },
+                {
+                    "check": "Memory",
+                    "status": "PASS",
+                    "details": "14.31% processor pool used"
+                }
+            ],
+            "status": "HEALTHY"
+        },
+        {
+            "name": "PE2",
+            "host": "3.3.3.3",
+            "role": "provider_edge",
+            "checks": [
+                {
+                    "check": "SSH",
+                    "status": "PASS",
+                    "details": "Connected"
+                },
+                {
+                    "check": "Interfaces",
+                    "status": "PASS",
+                    "details": "4/4 required interfaces up"
+                },
+                {
+                    "check": "OSPF",
+                    "status": "PASS",
+                    "details": "2 FULL neighbors: ['2.2.2.2', '4.4.4.4']"
+                },
+                {
+                    "check": "LDP",
+                    "status": "PASS",
+                    "details": "2 operational peers: ['2.2.2.2', '4.4.4.4']"
+                },
+                {
+                    "check": "BGP",
+                    "status": "PASS",
+                    "details": "2 established sessions: ['1.1.1.1', '172.16.2.1']"
+                },
+                {
+                    "check": "VRF",
+                    "status": "PASS",
+                    "details": "Expected VRF: CUSTOMER-A"
+                },
+                {
+                    "check": "Customer route",
+                    "status": "PASS",
+                    "details": "Expected BGP prefix: 192.168.10.0/24"
+                },
+                {
+                    "check": "NTP",
+                    "status": "FAIL",
+                    "details": "Clock is unsynchronized, stratum 16, no reference clock"
+                },
+                {
+                    "check": "Syslog configuration",
+                    "status": "PASS",
+                    "details": "Correct server: True, correct source: True"
+                },
+                {
+                    "check": "CPU",
+                    "status": "PASS",
+                    "details": "6% (5-minute average)"
+                },
+                {
+                    "check": "Memory",
+                    "status": "PASS",
+                    "details": "14.72% processor pool used"
+                }
+            ],
+            "status": "UNHEALTHY"
+        },
+        {
+            "name": "P2",
+            "host": "4.4.4.4",
+            "role": "provider_core",
+            "checks": [
+                {
+                    "check": "SSH",
+                    "status": "PASS",
+                    "details": "Connected"
+                },
+                {
+                    "check": "Interfaces",
+                    "status": "PASS",
+                    "details": "4/4 required interfaces up"
+                },
+                {
+                    "check": "OSPF",
+                    "status": "PASS",
+                    "details": "2 FULL neighbors: ['1.1.1.1', '3.3.3.3']"
+                },
+                {
+                    "check": "LDP",
+                    "status": "PASS",
+                    "details": "2 operational peers: ['1.1.1.1', '3.3.3.3']"
+                },
+                {
+                    "check": "NTP",
+                    "status": "FAIL",
+                    "details": "Clock is unsynchronized, stratum 16, no reference clock"
+                },
+                {
+                    "check": "Syslog configuration",
+                    "status": "PASS",
+                    "details": "Correct server: True, correct source: True"
+                },
+                {
+                    "check": "CPU",
+                    "status": "PASS",
+                    "details": "5% (5-minute average)"
+                },
+                {
+                    "check": "Memory",
+                    "status": "PASS",
+                    "details": "14.29% processor pool used"
+                }
+            ],
+            "status": "UNHEALTHY"
+        },
+        {
+            "name": "NOC-R1",
+            "host": "5.5.5.5",
+            "role": "management",
+            "checks": [
+                {
+                    "check": "SSH",
+                    "status": "PASS",
+                    "details": "Connected"
+                },
+                {
+                    "check": "Interfaces",
+                    "status": "PASS",
+                    "details": "4/4 required interfaces up"
+                },
+                {
+                    "check": "NTP",
+                    "status": "FAIL",
+                    "details": "Clock is unsynchronized, stratum 16, no reference clock"
+                },
+                {
+                    "check": "Syslog configuration",
+                    "status": "PASS",
+                    "details": "Correct server: True, correct source: True"
+                },
+                {
+                    "check": "CPU",
+                    "status": "PASS",
+                    "details": "4% (5-minute average)"
+                },
+                {
+                    "check": "Memory",
+                    "status": "PASS",
+                    "details": "13.33% processor pool used"
+                }
+            ],
+            "status": "UNHEALTHY"
+        }
+    ]
+}

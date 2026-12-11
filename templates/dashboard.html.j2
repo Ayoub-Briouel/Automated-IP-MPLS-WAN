@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP/MPLS Network Operations Center</title>
+
+<style>
+:root {
+    --bg: #0b1220;
+    --panel: #131e30;
+    --border: #26364d;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --green: #34d399;
+    --red: #f87171;
+    --blue: #38bdf8;
+    --amber: #fbbf24;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 32px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+}
+
+h1 { font-size: 28px; margin-bottom: 8px; }
+h2 { font-size: 19px; margin-top: 0; }
+.subtitle { color: var(--muted); font-size: 14px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin: 28px 0;
+}
+
+.card, .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.panel {
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.label {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.value {
+    font-size: 34px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.pass, .healthy { color: var(--green); }
+.fail, .unhealthy { color: var(--red); }
+.unknown { color: var(--amber); }
+.na { color: var(--muted); }
+.blue { color: var(--blue); }
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.badge {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: #ffffff09;
+    white-space: nowrap;
+}
+
+.bar {
+    background: #26364d;
+    height: 9px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 8px 0;
+}
+
+.fill {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 8px;
+}
+
+.fill.green { background: var(--green); }
+.fill.red { background: var(--red); }
+
+.resource {
+    display: grid;
+    grid-template-columns: 100px 1fr 1fr;
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+svg {
+    width: 100%;
+    min-width: 650px;
+    max-height: 420px;
+}
+
+.link {
+    stroke: #64748b;
+    stroke-width: 2;
+}
+
+.node {
+    fill: #17283d;
+    stroke-width: 3;
+}
+
+svg text {
+    fill: var(--text);
+    font-size: 13px;
+    text-anchor: middle;
+}
+
+small { color: var(--muted); }
+footer { color: var(--muted); font-size: 12px; padding: 15px 0; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>IP/MPLS Network Operations Center</h1>
+
+<div class="subtitle">
+    Cisco Service Provider Infrastructure |
+    AWS EC2 | Python Network Automation
+</div>
+
+<p class="subtitle">Snapshot: {{ generated_at | format_timestamp }}</p>
+
+<div class="grid">
+
+    <div class="card">
+        <div class="label">Managed devices</div>
+        <div class="value blue">{{ total_devices }}</div>
+    </div>
+
+    <div class="card">
+        <div class="label">Healthy devices</div>
+        <div class="value {{ 'pass' if healthy == total_devices else 'fail' }}">
+            {{ healthy }}/{{ total_devices }}
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="label">Health-check pass rate</div>
+        <div class="value {{ 'pass' if passed == total_checks else 'fail' }}">
+            {{ pass_rate }}%
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="label">Passed checks</div>
+        <div class="value blue">{{ passed }}/{{ total_checks }}</div>
+    </div>
+
+    <div class="card">
+        <div class="label">Backup files</div>
+        <div class="value blue">{{ backup_count }}</div>
+    </div>
+
+</div>
+
+<div class="panel">
+
+<h2>Service Provider Network Topology</h2>
+
+<svg viewBox="0 0 900 400">
+
+    <g class="link">
+        <line x1="80" y1="140" x2="240" y2="140"/>
+        <line x1="240" y1="140" x2="450" y2="45"/>
+        <line x1="450" y1="45" x2="660" y2="140"/>
+        <line x1="240" y1="140" x2="450" y2="235"/>
+        <line x1="450" y1="235" x2="660" y2="140"/>
+        <line x1="660" y1="140" x2="820" y2="140"/>
+
+        <path d="M450 45 H570 V350 H450"
+              fill="none" stroke-dasharray="6 5"/>
+
+        <line x1="450" y1="235" x2="450" y2="350"
+              stroke-dasharray="6 5"/>
+    </g>
+
+    <line x1="275" y1="140" x2="625" y2="140"
+          stroke="#38bdf8" stroke-dasharray="8 6"/>
+
+    <text x="450" y="130">MP-BGP VPNv4</text>
+
+    <circle class="node" cx="80" cy="140" r="30" stroke="#64748b"/>
+    <text x="80" y="145">CE1</text>
+
+    <circle class="node" cx="820" cy="140" r="30" stroke="#64748b"/>
+    <text x="820" y="145">CE2</text>
+
+    {% for name, x, y in [
+        ('PE1',240,140),
+        ('P1',450,45),
+        ('PE2',660,140),
+        ('P2',450,235),
+        ('NOC-R1',450,350)
+    ] %}
+
+    <circle class="node" cx="{{ x }}" cy="{{ y }}"
+            r="{{ 35 if name == 'NOC-R1' else 30 }}"
+            stroke="{{ node_colors.get(name, '#fbbf24') }}"/>
+
+    <text x="{{ x }}" y="{{ y + 4 }}">{{ name }}</text>
+
+    {% endfor %}
+
+    <text x="80" y="190">HQ</text>
+    <text x="820" y="190">Branch</text>
+
+</svg>
+
+<small>
+    Green: healthy | Red: unhealthy | Amber: unknown |
+    Gray: outside automation scope.
+    Links represent configured topology, not live link telemetry.
+</small>
+
+</div>
+
+<div class="panel">
+
+<h2>Network Health Matrix</h2>
+
+<table>
+<thead>
+<tr>
+    <th>Device</th>
+    <th>Management IP</th>
+
+    {% for check in check_names %}
+    <th>{{ check }}</th>
+    {% endfor %}
+
+    <th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+{% for device in devices %}
+<tr>
+    <td><strong>{{ device.name }}</strong></td>
+    <td>{{ device.host }}</td>
+
+    {% for check in check_names %}
+
+        {% set item = device.check_map.get(check) %}
+
+        <td>
+        {% if item %}
+            <span class="badge {{ item.status|lower }}"
+                  title="{{ item.details }}">
+                {{ item.status }}
+            </span>
+        {% else %}
+            <span class="na">—</span>
+        {% endif %}
+        </td>
+
+    {% endfor %}
+
+    <td>
+        <strong class="{{ device.status|lower }}">
+            {{ device.status }}
+        </strong>
+    </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+
+</div>
+
+<div class="panel">
+
+<h2>CPU and Memory Utilization</h2>
+
+{% for device in devices %}
+
+<div class="resource">
+
+    <strong>{{ device.name }}</strong>
+
+    <div>
+        CPU:
+        {{ device.cpu ~ '%' if device.cpu is not none else 'Unknown' }}
+
+        {% if device.cpu is not none %}
+        <div class="bar">
+            <div class="fill {{ 'red' if device.cpu >= 80 else 'green' }}"
+                 style="width:{{ device.cpu }}%"></div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div>
+        Memory:
+        {{ device.memory ~ '%' if device.memory is not none else 'Unknown' }}
+
+        {% if device.memory is not none %}
+        <div class="bar">
+            <div class="fill {{ 'red' if device.memory >= 80 else 'green' }}"
+                 style="width:{{ device.memory }}%"></div>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endfor %}
+
+<small>Lab alert threshold: 80%.</small>
+
+</div>
+
+<div class="panel">
+
+<h2>Incident Analysis — NTP Synchronization</h2>
+
+{% for snapshot in incidents %}
+
+<p>{{ snapshot.name }} — {{ snapshot.healthy }}/{{ snapshot.total }} healthy devices</p>
+
+<div class="bar">
+    <div class="fill {{ 'green' if snapshot.rate == 100 else 'red' }}"
+         style="width:{{ snapshot.rate }}%"></div>
+</div>
+
+<p><strong>{{ snapshot.rate }}%</strong></p>
+<small>{{ snapshot.generated_at | format_timestamp }}</small>
+
+{% endfor %}
+
+<p class="subtitle">
+    Automated fault detection, manual remediation and automated verification.
+</p>
+
+</div>
+
+<div class="panel">
+
+<h2>Configuration Deployment History</h2>
+
+<p class="subtitle">
+    Incident note: The initial PE1 deployment reported a
+    Netmiko prompt timeout. Manual verification confirmed
+    that all four descriptions were applied and saved.
+    The deployment engine was subsequently corrected,
+    and the final dry run confirmed zero remaining changes.
+</p>
+
+<table>
+<thead>
+<tr>
+    <th>Timestamp</th>
+    <th>Device</th>
+    <th>Planned changes</th>
+    <th>Result</th>
+</tr>
+</thead>
+<tbody>
+
+{% for deployment in deployments %}
+    {% for device in deployment.devices %}
+    <tr>
+        <td>{{ deployment.generated_at | format_timestamp }}</td>
+        <td>{{ device.device }}</td>
+        <td>{{ device.planned_changes }}</td>
+        <td class="{{ 'pass' if device.status == 'SUCCESS' else 'fail' if device.status == 'FAILED' else 'na' }}">
+            {{ device.status }}
+        </td>
+    </tr>
+    {% endfor %}
+{% endfor %}
+
+</tbody>
+</table>
+
+</div>
+
+<footer>
+    IP/MPLS Enterprise WAN Automation |
+    Ayoub Briouel |
+    Python · Netmiko · TextFSM · Jinja2 · Cisco IOS · GNS3
+    <br><br>
+    Laboratory monitoring snapshot. Not continuous real-time telemetry.
+</footer>
+
+</div>
+</body>
+</html>

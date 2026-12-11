@@ -1,0 +1,32 @@
+{
+    "PE1": {
+        "FastEthernet0/0": "CUSTOMER-A - CE1",
+        "FastEthernet1/0": "MPLS CORE - P1 - PRIMARY",
+        "FastEthernet1/1": "MPLS CORE - P2 - BACKUP",
+        "Loopback0": "ROUTER-ID AND MANAGEMENT"
+    },
+    "P1": {
+        "FastEthernet0/0": "MANAGEMENT - NOC-R1",
+        "FastEthernet1/0": "MPLS CORE - PE1",
+        "FastEthernet1/1": "MPLS CORE - PE2",
+        "Loopback0": "ROUTER-ID AND MANAGEMENT"
+    },
+    "PE2": {
+        "FastEthernet0/0": "CUSTOMER-A - CE2",
+        "FastEthernet1/0": "MPLS CORE - P1 - PRIMARY",
+        "FastEthernet1/1": "MPLS CORE - P2 - BACKUP",
+        "Loopback0": "ROUTER-ID AND MANAGEMENT"
+    },
+    "P2": {
+        "FastEthernet0/0": "MANAGEMENT - NOC-R1",
+        "FastEthernet1/0": "MPLS CORE - PE1",
+        "FastEthernet1/1": "MPLS CORE - PE2",
+        "Loopback0": "ROUTER-ID AND MANAGEMENT"
+    },
+    "NOC-R1": {
+        "FastEthernet0/0": "MANAGEMENT UPLINK - P2",
+        "FastEthernet1/0": "NOC MANAGEMENT LAN",
+        "FastEthernet1/1": "MANAGEMENT UPLINK - P1",
+        "Loopback0": "ROUTER-ID AND MANAGEMENT"
+    }
+}

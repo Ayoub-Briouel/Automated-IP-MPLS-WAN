@@ -1,0 +1,43 @@
+hostname CE2
+ip cef
+interface FastEthernet0/0
+ description BRANCH-LAN
+ ip address 192.168.20.1 255.255.255.0
+ duplex full
+interface FastEthernet1/0
+ description WAN-TO-PE2
+ ip address 172.16.2.1 255.255.255.252
+ speed auto
+ duplex auto
+interface FastEthernet1/1
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+interface FastEthernet2/0
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+interface FastEthernet2/1
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+interface FastEthernet3/0
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+interface FastEthernet3/1
+ no ip address
+ shutdown
+ speed auto
+ duplex auto
+router bgp 65002
+ bgp router-id 192.168.20.1
+ bgp log-neighbor-changes
+ network 192.168.20.0
+ neighbor 172.16.2.2 remote-as 65000
+line vty 0 4
+ login

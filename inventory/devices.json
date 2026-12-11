@@ -1,0 +1,32 @@
+[
+    {
+        "name": "PE1",
+        "host": "1.1.1.1",
+        "device_type": "cisco_ios",
+        "role": "provider_edge"
+    },
+    {
+        "name": "P1",
+        "host": "2.2.2.2",
+        "device_type": "cisco_ios",
+        "role": "provider_core"
+    },
+    {
+        "name": "PE2",
+        "host": "3.3.3.3",
+        "device_type": "cisco_ios",
+        "role": "provider_edge"
+    },
+    {
+        "name": "P2",
+        "host": "4.4.4.4",
+        "device_type": "cisco_ios",
+        "role": "provider_core"
+    },
+    {
+        "name": "NOC-R1",
+        "host": "5.5.5.5",
+        "device_type": "cisco_ios",
+        "role": "management"
+    }
+]
