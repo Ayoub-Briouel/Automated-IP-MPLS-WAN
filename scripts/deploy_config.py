@@ -56,10 +56,11 @@ def connect(device):
     )
 
 
-def get_descriptions(connection):
+def get_descriptions(connection, startup=False):
     output = connection.send_command(
+        "show startup-config | section ^interface" if startup else
         "show running-config | section ^interface",
-        read_timeout=30
+        read_timeout=60 if startup else 30
     )
 
     if not re.search(r"^interface\s+", output, re.M):
@@ -78,6 +79,16 @@ def get_descriptions(connection):
             descriptions[current] = line.strip()[12:]
 
     return descriptions
+
+
+def verify_startup(connection, name):
+    saved = get_descriptions(connection, startup=True)
+    if not all(saved.get(interface) == description
+               for interface, description in desired[name].items()):
+        raise ValueError(
+            "Startup descriptions differ from desired state. "
+            "Review running/startup drift manually before saving."
+        )
 
 
 def save_private(path, content):
@@ -108,6 +119,9 @@ for device in devices:
                 for interface, description in desired[name].items()
                 if current[interface] != description
             }
+
+            if not changes:
+                verify_startup(connection, name)
 
             plans[name] = changes
 
@@ -172,6 +186,7 @@ for device in devices:
                 )
 
             if not changes:
+                verify_startup(connection, name)
                 result["status"] = "SKIPPED"
 
             else:
