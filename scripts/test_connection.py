@@ -46,3 +46,5 @@ print("\n===== EXECUTION SUMMARY =====")
 print(f"Total devices : {len(devices)}")
 print(f"Successful    : {successful}")
 print(f"Failed        : {failed}")
+
+raise SystemExit(1 if failed else 0)
