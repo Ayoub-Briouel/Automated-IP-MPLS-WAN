@@ -48,6 +48,8 @@ pe_commands = [
     "show ip route vrf CUSTOMER-A"
 ]
 
+total_errors = 0
+
 for device in devices:
     name = device["name"]
     role = device["role"]
@@ -110,11 +112,16 @@ for device in devices:
         print(f"[DONE] {name}: {len(commands)} commands, {errors} errors")
 
     except Exception as error:
+        errors += 1
         sections.append(f"CONNECTION ERROR: {error}")
         print(f"[FAILED] {name}: {error}")
+
+    total_errors += errors
 
     path = evidence / f"{name}_operational_evidence.txt"
     path.write_text("\n".join(sections))
     path.chmod(0o600)
 
 print(f"\nEvidence directory: {evidence}")
+print(f"Total errors: {total_errors}")
+raise SystemExit(1 if total_errors else 0)
